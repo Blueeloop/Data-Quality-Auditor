@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dq-auditor"
+version = "0.1.0"
+description = "Reusable data quality checks and standalone HTML reports."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.2"]
+
+[project.scripts]
+dq-auditor = "dq_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
