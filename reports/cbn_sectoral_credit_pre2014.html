@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBN Sectoral Credit Audit: 1981-2013</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --ink: #1c2430;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --accent: #0f4c81;
+  --high: #b42318;
+  --high-bg: #fef3f2;
+  --medium: #b54708;
+  --medium-bg: #fffaeb;
+  --low: #175cd3;
+  --low-bg: #eff8ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 64px; }
+header { margin-bottom: 28px; }
+h1 { margin: 0 0 6px; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; }
+h2 { margin: 32px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+h3 { margin: 20px 0 8px; font-size: 15px; }
+p { margin: 6px 0; }
+.subtitle { color: var(--muted); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.card .value { font-size: 25px; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.card .note { color: var(--muted); font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; background: #fafbfc; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code { background: #f2f4f7; border: 1px solid #eaecf0; border-radius: 5px; padding: 1px 5px; font-size: 12px; }
+.badge { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 650; }
+.badge.high { color: var(--high); background: var(--high-bg); }
+.badge.medium { color: var(--medium); background: var(--medium-bg); }
+.badge.low { color: var(--low); background: var(--low-bg); }
+.examples { color: var(--muted); font-size: 12px; margin-top: 4px; word-break: break-word; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.chips li { list-style: none; }
+.empty { color: var(--muted); text-align: center; padding: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.assumptions { color: var(--muted); font-size: 13px; }
+.assumptions li { margin: 5px 0; }
+footer { margin-top: 32px; color: var(--muted); font-size: 12px; }
+@media (max-width: 720px) {
+  h1 { font-size: 27px; }
+  .panel { padding: 14px; }
+  table { font-size: 12px; }
+  th, td { padding: 7px 6px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>CBN Sectoral Credit Audit: 1981-2013</h1>
+    <p class="subtitle">Source: data\cbn_sectoral_credit_pre2014.csv &middot; Generated 2026-12-02 05:35 UTC</p>
+  </header>
+
+  <section class="cards" aria-label="Summary">
+    <div class="card"><div class="label">Rows</div><div class="value">33</div></div>
+    <div class="card"><div class="label">Columns</div><div class="value">16</div></div>
+    <div class="card"><div class="label">Issues</div><div class="value">18</div><div class="note">3 high, 15 medium, 0 low</div></div>
+    <div class="card"><div class="label">Missing cells</div><div class="value">155</div></div>
+    <div class="card"><div class="label">Type errors</div><div class="value">0</div></div>
+    <div class="card"><div class="label">Outliers</div><div class="value">31</div></div>
+    <div class="card"><div class="label">Duplicate rows</div><div class="value">0</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Findings</h2>
+    <table>
+      <thead><tr><th>Severity</th><th>Check</th><th>Column</th><th>Finding</th><th class="num">Count</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge high">High</span></td><td><code>missing_values</code></td><td>bills_discounted</td><td>29 of 33 values are missing (87.9%).</td><td class="num">29</td></tr>
+<tr><td><span class="badge high">High</span></td><td><code>missing_values</code></td><td>domestic_trade</td><td>19 of 33 values are missing (57.6%).</td><td class="num">19</td></tr>
+<tr><td><span class="badge high">High</span></td><td><code>missing_values</code></td><td>personal_and_professional</td><td>24 of 33 values are missing (72.7%).</td><td class="num">24</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>missing_values</code></td><td>credit_to_financial_institutions</td><td>14 of 33 values are missing (42.4%).</td><td class="num">14</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>missing_values</code></td><td>government</td><td>13 of 33 values are missing (39.4%).</td><td class="num">13</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>missing_values</code></td><td>imports</td><td>13 of 33 values are missing (39.4%).</td><td class="num">13</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>missing_values</code></td><td>public_utilities</td><td>14 of 33 values are missing (42.4%).</td><td class="num">14</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>missing_values</code></td><td>real_estate_and_construction</td><td>14 of 33 values are missing (42.4%).</td><td class="num">14</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>missing_values</code></td><td>transport_and_communications</td><td>14 of 33 values are missing (42.4%).</td><td class="num">14</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>agriculture_forestry_fishery</td><td>3 values fall outside the 1.5 x IQR fence.<div class="examples">255.20529476771<br>316.36395819061<br>343.69682087328005</div></td><td class="num">3</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>credit_to_financial_institutions</td><td>2 values fall outside the 1.5 x IQR fence.<div class="examples">1230.6051607879401<br>871.43520065787</div></td><td class="num">2</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>domestic_trade</td><td>1 values fall outside the 1.5 x IQR fence.<div class="examples">9.962399999999999</div></td><td class="num">1</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>imports</td><td>4 values fall outside the 1.5 x IQR fence.<div class="examples">1199.20820048942<br>898.38270647351<br>755.6770398046</div></td><td class="num">4</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>manufacturing</td><td>6 values fall outside the 1.5 x IQR fence.<div class="examples">932.7994533474799<br>993.45699962275<br>987.6409910228199</div></td><td class="num">6</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>mining_and_quarrying</td><td>7 values fall outside the 1.5 x IQR fence.<div class="examples">490.71290000000005<br>846.94284375674<br>1190.73158303463</div></td><td class="num">7</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>miscellaneous</td><td>1 values fall outside the 1.5 x IQR fence.<div class="examples">3619.0699</div></td><td class="num">1</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>public_utilities</td><td>1 values fall outside the 1.5 x IQR fence.<div class="examples">215.20727479969</div></td><td class="num">1</td></tr>
+<tr><td><span class="badge medium">Medium</span></td><td><code>outlier</code></td><td>total</td><td>6 values fall outside the 1.5 x IQR fence.<div class="examples">7799.400113261039<br>8912.14307280709<br>7706.430425394339</div></td><td class="num">6</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Column profile</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Column</th><th>Kind</th><th class="num">Non-null</th><th class="num">Missing</th>
+          <th class="num">Missing %</th><th class="num">Unique</th><th class="num">Type errors</th>
+          <th class="num">Outliers</th><th class="num">Min</th><th class="num">Median</th><th class="num">Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>agriculture_forestry_fishery</code></td><td>numeric</td><td class="num">33</td><td class="num">0</td><td class="num">0.0%</td><td class="num">33</td><td class="num">0</td><td class="num">3</td><td class="num">0.59</td><td class="num">27.94</td><td class="num">343.7</td></tr>
+<tr><td><code>bills_discounted</code></td><td>numeric</td><td class="num">4</td><td class="num">29</td><td class="num">87.9%</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.22</td><td class="num">0.73</td></tr>
+<tr><td><code>credit_to_financial_institutions</code></td><td>numeric</td><td class="num">19</td><td class="num">14</td><td class="num">42.4%</td><td class="num">19</td><td class="num">0</td><td class="num">2</td><td class="num">0.19</td><td class="num">0.82</td><td class="num">1,230.6</td></tr>
+<tr><td><code>domestic_trade</code></td><td>numeric</td><td class="num">14</td><td class="num">19</td><td class="num">57.6%</td><td class="num">14</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">1.84</td><td class="num">9.96</td></tr>
+<tr><td><code>exports</code></td><td>numeric</td><td class="num">33</td><td class="num">0</td><td class="num">0.0%</td><td class="num">33</td><td class="num">0</td><td class="num">0</td><td class="num">0.11</td><td class="num">18.77</td><td class="num">75.19</td></tr>
+<tr><td><code>government</code></td><td>numeric</td><td class="num">20</td><td class="num">13</td><td class="num">39.4%</td><td class="num">20</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.92</td><td class="num">718.74</td></tr>
+<tr><td><code>imports</code></td><td>numeric</td><td class="num">20</td><td class="num">13</td><td class="num">39.4%</td><td class="num">20</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0.94</td><td class="num">1,199.2</td></tr>
+<tr><td><code>manufacturing</code></td><td>numeric</td><td class="num">33</td><td class="num">0</td><td class="num">0.0%</td><td class="num">33</td><td class="num">0</td><td class="num">6</td><td class="num">2.66</td><td class="num">82.82</td><td class="num">1,179.7</td></tr>
+<tr><td><code>mining_and_quarrying</code></td><td>numeric</td><td class="num">32</td><td class="num">1</td><td class="num">3.0%</td><td class="num">32</td><td class="num">0</td><td class="num">7</td><td class="num">0.09</td><td class="num">21.73</td><td class="num">2,155.9</td></tr>
+<tr><td><code>miscellaneous</code></td><td>numeric</td><td class="num">33</td><td class="num">0</td><td class="num">0.0%</td><td class="num">33</td><td class="num">0</td><td class="num">1</td><td class="num">0.24</td><td class="num">96.36</td><td class="num">3,619.1</td></tr>
+<tr><td><code>period</code></td><td>numeric</td><td class="num">33</td><td class="num">0</td><td class="num">0.0%</td><td class="num">33</td><td class="num">0</td><td class="num">0</td><td class="num">1,981.0</td><td class="num">1,997.0</td><td class="num">2,013.0</td></tr>
+<tr><td><code>personal_and_professional</code></td><td>numeric</td><td class="num">9</td><td class="num">24</td><td class="num">72.7%</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.85</td><td class="num">2.18</td></tr>
+<tr><td><code>public_utilities</code></td><td>numeric</td><td class="num">19</td><td class="num">14</td><td class="num">42.4%</td><td class="num">19</td><td class="num">0</td><td class="num">1</td><td class="num">0.18</td><td class="num">0.24</td><td class="num">215.21</td></tr>
+<tr><td><code>real_estate_and_construction</code></td><td>numeric</td><td class="num">19</td><td class="num">14</td><td class="num">42.4%</td><td class="num">19</td><td class="num">0</td><td class="num">0</td><td class="num">1.75</td><td class="num">3.23</td><td class="num">778.14</td></tr>
+<tr><td><code>total</code></td><td>numeric</td><td class="num">33</td><td class="num">0</td><td class="num">0.0%</td><td class="num">33</td><td class="num">0</td><td class="num">6</td><td class="num">8.58</td><td class="num">272.9</td><td class="num">10,005.6</td></tr>
+<tr><td><code>transport_and_communications</code></td><td>numeric</td><td class="num">19</td><td class="num">14</td><td class="num">42.4%</td><td class="num">19</td><td class="num">0</td><td class="num">0</td><td class="num">0.61</td><td class="num">0.94</td><td class="num">1,392.0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  
+
+  <section class="panel assumptions">
+    <h2>How to read this report</h2>
+    <ul>
+      <li>Missing values include blanks and common placeholders such as <code>-</code>, <code>N/A</code>, <code>null</code> and <code>..</code>.</li>
+      <li>Numeric parsing removes thousands separators, currency symbols and percent signs. Parentheses are read as negative values. Percentages are kept in percentage points, not converted to fractions.</li>
+      <li>Column kinds are inferred from the data unless an expected schema is supplied. A column is treated as numeric or datetime when at least 80% of non-missing values parse successfully.</li>
+      <li>Outliers use the 1.5 x IQR rule on parsed numeric values. This is a screening rule, not proof that a value is wrong.</li>
+      <li>Schema drift is reported only when a baseline schema is supplied. A type change is diagnosed from the current table's inferred kind.</li>
+      <li>Duplicate rows are exact matches across every column. Duplicate keys are reported only when key columns are supplied.</li>
+    </ul>
+  </section>
+
+  <footer>Generated by <code>dq_auditor</code>. The original data is never modified.</footer>
+</main>
+</body>
+</html>
